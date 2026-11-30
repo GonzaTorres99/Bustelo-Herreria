@@ -68,7 +68,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           <h2 id="project-contact-title">¿Tenés un proyecto de estas características?</h2>
           <p>Contanos qué necesitás para tu obra y en qué etapa está el proyecto.</p>
         </div>
-        <a className="button" href="/#contacto">Contactar a Bustelo <Arrow direction="up" /></a>
+        <a className="button" href="/#contacto">Contactar a Bustelo</a>
       </div>
     </section>
   </>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import horizontalLogo from '../assets/marca/bustelo-horizontal.png'
-import monogram from '../assets/marca/bustelo-isotipo.png'
+import horizontalLogo from '../assets/marca/bustelo-horizontal-oscuro.png'
 
 export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'down' | 'left' }) {
   return <svg className={'arrow arrow-' + direction} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -8,13 +7,9 @@ export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'd
   </svg>
 }
 
-export function Wordmark({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
-  return <a className={compactOnMobile ? 'wordmark wordmark-compact' : 'wordmark'} href="/#inicio" aria-label="Bustelo Herrería, inicio">
-    <picture>
-      {compactOnMobile && <source media="(max-width: 720px)" srcSet={monogram} width="99" height="120" />}
-      <img className="wordmark-logo" src={horizontalLogo} alt="" width="426" height="179" />
-    </picture>
-    {compactOnMobile && <span className="wordmark-name" aria-hidden="true"><strong>BUSTELO</strong><span>HERRERÍA</span></span>}
+export function Wordmark() {
+  return <a className="wordmark" href="/#inicio" aria-label="Bustelo Herrería, inicio">
+    <img src={horizontalLogo} alt="" width="480" height="188" />
   </a>
 }
 
@@ -44,7 +39,7 @@ export function Header({ home }: { home: boolean }) {
     if (open && event.key === 'Escape') { setOpen(false); toggle.current?.focus() }
   }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
     <div className="shell header-inner">
-      <Wordmark compactOnMobile />
+      <Wordmark />
       <button type="button" className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
         {open ? 'Cerrar' : 'Menú'} <span aria-hidden="true">{open ? '×' : '☰'}</span>
       </button>
@@ -53,7 +48,7 @@ export function Header({ home }: { home: boolean }) {
           className={id === 'contacto' ? 'nav-contact' : 'nav-link'} onClick={() => {
             setOpen(false)
             if (home) document.getElementById(id)?.focus({ preventScroll: true })
-          }}>{label}{id === 'contacto' && <Arrow direction="up" />}</a>)}
+          }}>{label}</a>)}
       </nav>
     </div>
   </header>
@@ -62,19 +57,21 @@ export function Header({ home }: { home: boolean }) {
 export function Contact() {
   return <section id="contacto" tabIndex={-1} aria-labelledby="contact-title" className="contact band">
     <div className="shell contact-grid">
-      <div><h2 id="contact-title">Contacto<span className="accent">.</span></h2>
+      <div className="contact-intro"><h2 id="contact-title">Contacto</h2>
         <p>¿Tenés un proyecto en obra o en etapa de presupuesto? Compartinos los planos y el alcance de los trabajos.</p>
-        <a className="button" href="mailto:busteloherreria@hotmail.com?subject=Consulta%20comercial%20de%20obra">Consultar por una obra <Arrow direction="up" /></a>
+        <a className="button" href="mailto:busteloherreria@hotmail.com?subject=Consulta%20comercial%20de%20obra">Consultar por una obra</a>
       </div>
       <dl className="facts">
         <div><dt>Correo</dt><dd><a href="mailto:busteloherreria@hotmail.com">busteloherreria@hotmail.com</a></dd></div>
         <div><dt>Teléfono</dt><dd><a href="tel:+542214636988">+54 221 463 6988</a></dd></div>
-        <div><dt>Taller</dt><dd>Calle 91 N.º 532, entre 5 y 6<br />La Plata, Buenos Aires</dd></div>
+        <div><dt>Taller</dt><dd>
+          Calle 91 N.º 532, entre 5 y 6<br />La Plata, Buenos Aires
+          <a className="text-link" href={workshopDirections} target="_blank" rel="noopener noreferrer">
+            Cómo llegar <Arrow direction="up" />
+          </a>
+        </dd></div>
       </dl>
       <div className="contact-location">
-        <a className="text-link" href={workshopDirections} target="_blank" rel="noopener noreferrer">
-          Cómo llegar <Arrow direction="up" />
-        </a>
         <iframe src={workshopMap} title="Google Maps: taller de Herrería Bustelo en La Plata"
           loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>
@@ -83,5 +80,5 @@ export function Contact() {
 }
 
 export function Footer() {
-  return <footer className="shell footer"><Wordmark /><a className="text-link" href="#top">Volver arriba <Arrow direction="up" /></a></footer>
+  return <footer className="footer"><div className="shell footer-inner"><Wordmark /><a className="text-link" href="#top">Volver arriba</a></div></footer>
 }

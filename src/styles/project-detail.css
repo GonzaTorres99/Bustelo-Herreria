@@ -42,11 +42,17 @@
 }
 
 .detail-header .facts {
+  display: grid;
+  gap: 16px;
+  justify-self: end;
+  min-width: min(100%, 255px);
   margin: 0;
-  border-bottom: 1px solid var(--line);
+  padding: 22px 26px;
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
-.detail-header .facts > div { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+.detail-header .facts dt { color: var(--color-brand-orange); }
 .detail-header dd { overflow-wrap: anywhere; }
 
 .detail-cover > img {
@@ -139,9 +145,8 @@
 }
 
 .detail-gallery-thumb img { width: 100%; aspect-ratio: 1.62; object-fit: cover; background: var(--surface-soft); }
-.detail-gallery-thumb span { position: absolute; right: 8px; bottom: 8px; padding: 9px; background: var(--color-paper); }
-.detail-gallery-thumb:hover span { color: var(--accent); }
-.detail-gallery-thumb:active span { color: var(--accent-active); }
+.detail-gallery-thumb span { position: absolute; right: 8px; bottom: 8px; padding: 9px; background: var(--color-brand-black); color: var(--color-brand-orange); }
+.detail-gallery-thumb:hover span { background: var(--color-brand-orange); color: var(--color-brand-black); }
 .detail-gallery figcaption { margin-top: 7px; }
 
 .project-viewer {
@@ -153,6 +158,9 @@
 
 .project-viewer::backdrop { background: var(--viewer-backdrop); }
 .project-viewer-panel { padding: clamp(12px, 2vw, 20px); }
+.project-viewer-toolbar .detail-photo-trigger { background: var(--color-brand-orange); color: var(--color-brand-black); border-color: transparent; }
+.project-viewer-toolbar .detail-photo-trigger:hover { background: var(--action-hover); }
+.project-viewer-toolbar .detail-photo-trigger:active { background: var(--action-active); }
 .project-viewer-toolbar, .project-viewer-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .project-viewer-toolbar { margin-bottom: 12px; }
 .project-viewer-image { background: var(--color-brand-black); height: min(57dvh, 550px); }
@@ -167,7 +175,7 @@
 .detail-related a:hover { color: var(--accent); }
 .detail-related a:active { color: var(--accent-active); }
 
-.detail-contact { background: var(--surface-soft); padding-block: clamp(30px, 4.4vw, 64px); }
+.detail-contact { padding-block: clamp(30px, 4.4vw, 64px); }
 
 .detail-contact > .shell {
   display: flex;
@@ -183,6 +191,7 @@
 @media (max-width: 720px) {
   .detail-header, .detail-text { grid-template-columns: 1fr; }
   .detail-header { gap: 20px; }
+  .detail-header .facts { width: 100%; display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 18px; }
   .detail-header h1 { font-size: clamp(36px, 10.6vw, 54px); }
   .detail-cover > img { aspect-ratio: 1.62; }
   .detail-cover figcaption { flex-wrap: wrap; }

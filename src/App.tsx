@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { visibleProjects } from './data/projects'
-import { Header, Footer, Arrow } from './components/Layout'
+import { Header, Footer } from './components/Layout'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 
@@ -19,7 +19,7 @@ export default function App() {
     <Header home={home} />
     <main id="contenido" tabIndex={-1}>
       {home ? <Home /> : project ? <ProjectDetail project={project} /> : <section className="shell missing">
-        <h1>Página no disponible<span className="accent">.</span></h1><a className="button" href="/">Volver al inicio <Arrow /></a>
+        <h1>Página no disponible</h1><a className="button" href="/">Volver al inicio</a>
       </section>}
     </main>
     <Footer />
