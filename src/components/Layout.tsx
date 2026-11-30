@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import horizontalLogo from '../assets/marca/bustelo-horizontal.png'
+import monogram from '../assets/marca/bustelo-isotipo.png'
 
 export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'down' | 'left' }) {
   return <svg className={'arrow arrow-' + direction} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -6,8 +8,14 @@ export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'd
   </svg>
 }
 
-export function Wordmark() {
-  return <a className="wordmark" href="/#inicio" aria-label="Bustelo Herrería, inicio"><strong>BUSTELO</strong><span>HERRERÍA</span></a>
+export function Wordmark({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
+  return <a className={compactOnMobile ? 'wordmark wordmark-compact' : 'wordmark'} href="/#inicio" aria-label="Bustelo Herrería, inicio">
+    <picture>
+      {compactOnMobile && <source media="(max-width: 720px)" srcSet={monogram} width="99" height="120" />}
+      <img className="wordmark-logo" src={horizontalLogo} alt="" width="426" height="179" />
+    </picture>
+    {compactOnMobile && <span className="wordmark-name" aria-hidden="true"><strong>BUSTELO</strong><span>HERRERÍA</span></span>}
+  </a>
 }
 
 const links = [['inicio', 'Inicio'], ['proyectos', 'Proyectos'], ['especialidades', 'Especialidades'], ['nosotros', 'Nosotros'], ['contacto', 'Contacto']]
@@ -36,7 +44,7 @@ export function Header({ home }: { home: boolean }) {
     if (open && event.key === 'Escape') { setOpen(false); toggle.current?.focus() }
   }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
     <div className="shell header-inner">
-      <Wordmark />
+      <Wordmark compactOnMobile />
       <button type="button" className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
         {open ? 'Cerrar' : 'Menú'} <span aria-hidden="true">{open ? '×' : '☰'}</span>
       </button>

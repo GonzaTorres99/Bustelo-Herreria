@@ -1,0 +1,7 @@
+PAQUETE DE CONTEXTO PARA EL PRIMER BOCETO DE BUSTELO HERRERIA
+
+1. Copiá CONTEXTO_BUSTELO_ESTACION_LA_PLATA.md a la raíz de tu repositorio React/Vite.
+2. Copiá la carpeta public/images/proyectos/estacion-la-plata/ al public/ de tu proyecto.
+3. Antes de solicitarle a Codex el boceto, indicá que debe leer y respetar el archivo Markdown.
+4. La foto incluida es una referencia del usuario para prototipo interno; su permiso de publicación no está acreditado.
+5. Faltan datos sobre el alcance concreto de Bustelo en la obra. NO PUBLICAR la atribución sin confirmar.
