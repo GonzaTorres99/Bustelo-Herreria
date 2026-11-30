@@ -1,4 +1,5 @@
-import { Contact } from '../components/Layout'
+import { Arrow, Contact } from '../components/Layout'
+import { catalogAvailable } from '../data/catalog'
 import { ProjectCard } from '../components/ProjectCard'
 import { visibleProjects } from '../data/projects'
 import { specialties } from '../data/specialties'
@@ -35,6 +36,7 @@ export default function Home() {
           </div>)}</div>
         </article>)}</div>
         <p className="image-credit">Imágenes ilustrativas de las especialidades.</p>
+        {catalogAvailable && <a className="text-link" href="/catalogo">Ver catálogo de trabajos <Arrow /></a>}
       </div>
     </section>
     <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">

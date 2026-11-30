@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import horizontalLogo from '../assets/marca/bustelo-horizontal-oscuro.png'
+import { catalogAvailable } from '../data/catalog'
 
 export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'down' | 'left' }) {
   return <svg className={'arrow arrow-' + direction} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -13,15 +14,16 @@ export function Wordmark() {
   </a>
 }
 
-const links = [['inicio', 'Inicio'], ['proyectos', 'Proyectos'], ['especialidades', 'Especialidades'], ['nosotros', 'Nosotros'], ['contacto', 'Contacto']]
+const links = [['inicio', 'Inicio'], ['proyectos', 'Proyectos'], ['especialidades', 'Especialidades'],
+  ...(catalogAvailable ? [['catalogo', 'Catálogo']] : []), ['nosotros', 'Nosotros'], ['contacto', 'Contacto']]
 
 const workshopDirections = 'https://maps.app.goo.gl/p4iExGNyhQeSrGzR8'
 // El mapa del sitio oficial y el enlace del cliente identifican la misma ficha de Google Maps.
 const workshopMap = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6541.039907859009!2d-57.91032012056978!3d-34.94357449999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2e9d9f227b8d7%3A0xdd9eecf981d699eb!2sHerreria%20Bustelo!5e0!3m2!1ses-419!2sar!4v1758899350717!5m2!1ses-419!2sar'
 
-export function Header({ home }: { home: boolean }) {
+export function Header({ home, catalog }: { home: boolean; catalog: boolean }) {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(home ? 'inicio' : 'proyectos')
+  const [active, setActive] = useState(home ? 'inicio' : catalog ? 'catalogo' : 'proyectos')
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!home) return
@@ -44,7 +46,8 @@ export function Header({ home }: { home: boolean }) {
         {open ? 'Cerrar' : 'Menú'} <span aria-hidden="true">{open ? '×' : '☰'}</span>
       </button>
       <nav id="main-nav" aria-label="Navegación principal" className={open ? 'nav open' : 'nav'}>
-        {links.map(([id, label]) => <a key={id} href={'/#' + id} aria-current={active === id ? 'location' : undefined}
+        {links.map(([id, label]) => <a key={id} href={id === 'catalogo' ? '/catalogo' : '/#' + id}
+          aria-current={active === id ? (catalog ? 'page' : 'location') : undefined}
           className={id === 'contacto' ? 'nav-contact' : 'nav-link'} onClick={() => {
             setOpen(false)
             if (home) document.getElementById(id)?.focus({ preventScroll: true })

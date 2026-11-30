@@ -4,6 +4,7 @@
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "rewrites": [
+    { "source": "/catalogo", "destination": "/index.html" },
     { "source": "/proyectos/:slug", "destination": "/index.html" }
   ]
 }

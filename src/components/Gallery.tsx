@@ -1,4 +1,5 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { PhotoViewer } from './PhotoViewer'
 import type { ProjectPhoto } from '../data/projects'
 import { Arrow } from './Layout'
 
@@ -9,21 +10,12 @@ interface GalleryProps {
 }
 
 export function Gallery({ cover, photos, children }: GalleryProps) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const trigger = useRef<HTMLButtonElement>(null)
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const [selection, setSelection] = useState<{ index: number; button: HTMLButtonElement } | null>(null)
   const images = [cover, ...photos.filter(photo => photo.src !== cover.src)]
-  const photo = activeIndex === null ? undefined : images[activeIndex]
   const canNavigate = images.length > 1
 
   function openImage(index: number, button: HTMLButtonElement) {
-    trigger.current = button
-    setActiveIndex(index)
-    dialog.current?.showModal()
-  }
-
-  function move(step: number) {
-    setActiveIndex(index => index === null ? null : (index + step + images.length) % images.length)
+    setSelection({ index, button })
   }
 
   return <>
@@ -52,34 +44,7 @@ export function Gallery({ cover, photos, children }: GalleryProps) {
       </figure>)}</div>
     </section> : null}
 
-    <dialog className="project-viewer" ref={dialog} aria-label="Visor de fotografías"
-      onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
-      onClose={() => { setActiveIndex(null); trigger.current?.focus() }}
-      onKeyDown={event => {
-        if (!canNavigate || (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return
-        event.preventDefault()
-        move(event.key === 'ArrowRight' ? 1 : -1)
-      }}>
-      <div className="project-viewer-panel">
-        <div className="project-viewer-toolbar">
-          <p role="status" className="micro">
-            {photo && canNavigate && activeIndex !== null ? `${activeIndex + 1} / ${images.length}` : ''}
-            {photo ? <span className="sr-only"> {photo.alt}</span> : null}
-          </p>
-          <button type="button" className="detail-photo-trigger" autoFocus
-            onClick={() => dialog.current?.close()}>Cerrar <span aria-hidden="true">×</span></button>
-        </div>
-        {photo ? <figure>
-          <div className="project-viewer-image">
-            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />
-          </div>
-          {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
-        </figure> : null}
-        {canNavigate ? <div className="project-viewer-controls">
-          <button type="button" className="detail-photo-trigger" onClick={() => move(-1)}><Arrow direction="left" /> Anterior</button>
-          <button type="button" className="detail-photo-trigger" onClick={() => move(1)}>Siguiente <Arrow /></button>
-        </div> : null}
-      </div>
-    </dialog>
+    {selection && <PhotoViewer images={images} initialIndex={selection.index} trigger={selection.button}
+      onClose={() => setSelection(null)} />}
   </>
 }

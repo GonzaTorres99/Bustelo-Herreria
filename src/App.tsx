@@ -1,24 +1,31 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { catalogAvailable } from './data/catalog'
 import { visibleProjects } from './data/projects'
 import { Header, Footer } from './components/Layout'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 
+const Catalog = lazy(() => import('./pages/Catalog'))
+
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   const home = path === '/'
+  const catalog = catalogAvailable && path === '/catalogo'
   const project = visibleProjects.find(item => path === '/proyectos/' + item.slug)
   useEffect(() => {
-    document.title = home ? 'Bustelo Herrería | Herrería de obra en La Plata' : (project?.name ?? 'Página no disponible') + ' | Bustelo Herrería'
+    const title = catalog ? 'Catálogo de trabajos' : project?.name ?? 'Página no disponible'
+    document.title = home ? 'Bustelo Herrería | Herrería de obra en La Plata' : title + ' | Bustelo Herrería'
+    if (catalog) document.querySelector('meta[name="description"]')?.setAttribute('content', 'Catálogo de trabajos de herrería a medida de Bustelo Herrería.')
     if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.summary)
     const hash = window.location.hash.slice(1)
     if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
-  }, [home, project])
+  }, [home, project, catalog])
   return <div id="top">
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header home={home} />
+    <Header home={home} catalog={catalog} />
     <main id="contenido" tabIndex={-1}>
-      {home ? <Home /> : project ? <ProjectDetail project={project} /> : <section className="shell missing">
+      {home ? <Home /> : catalog ? <Suspense fallback={<p className="shell" role="status">Cargando catálogo…</p>}><Catalog /></Suspense>
+        : project ? <ProjectDetail project={project} /> : <section className="shell missing">
         <h1>Página no disponible</h1><a className="button" href="/">Volver al inicio</a>
       </section>}
     </main>
