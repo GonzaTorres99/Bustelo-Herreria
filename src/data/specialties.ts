@@ -1,27 +1,22 @@
-import stairs from '../assets/escalera.webp'
-import gate from '../assets/porton.webp'
-import workshop from '../assets/taller.webp'
+import type { CatalogWork, Category } from './catalog'
 
-export const specialties = [
-  {
-    image: workshop, alt: 'Detalle ilustrativo de perfiles de acero en un banco de taller.',
-    items: [
-      { name: 'Estructuras metálicas', description: 'Estructuras para techos, naves y cubiertas.' },
-      { name: 'Herrería de obra', description: 'Piezas a medida para integrar al proyecto constructivo.' },
-    ],
-  },
-  {
-    image: stairs, alt: 'Estudio visual de una escalera de acero con baranda.',
-    items: [
-      { name: 'Escaleras', description: 'Escaleras metálicas para circulaciones interiores y exteriores.' },
-      { name: 'Barandas y balcones', description: 'Pasamanos y protecciones para desniveles y terrazas.' },
-    ],
-  },
-  {
-    image: gate, alt: 'Estudio visual de un portón de perfiles metálicos verticales.',
-    items: [
-      { name: 'Portones y accesos', description: 'Portones y puertas metálicas para el ingreso a obra y edificios.' },
-      { name: 'Rejas y cerramientos', description: 'Cierres perimetrales y protecciones para aberturas.' },
-    ],
-  },
+interface Specialty {
+  category: Category
+  coverId: string
+  description: string
+  portrait?: boolean
+}
+
+export const specialties: readonly Specialty[] = [
+  { category: 'escaleras', coverId: 'escalera-01', portrait: true, description: 'Escaleras metálicas para interiores y exteriores.' },
+  { category: 'barandas', coverId: 'baranda-01', description: 'Pasamanos y protecciones para balcones y desniveles.' },
+  { category: 'portones', coverId: 'porton-01', description: 'Portones a medida para accesos vehiculares.' },
+  { category: 'puertas', coverId: 'puerta-01', portrait: true, description: 'Puertas metálicas para accesos peatonales.' },
+  { category: 'parrillas', coverId: 'parrilla-01', description: 'Parrillas y frentes metálicos a medida.' },
 ]
+
+export function representative(works: CatalogWork[], category: Category) {
+  const coverId = specialties.find(item => item.category === category)?.coverId
+  return works.find(work => work.category === category && work.id === coverId)
+    ?? works.find(work => work.category === category)
+}

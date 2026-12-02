@@ -1,14 +1,17 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { catalogAvailable } from './data/catalog'
+import { useLocationValue } from './data/catalogNavigation'
 import { visibleProjects } from './data/projects'
 import { Header, Footer } from './components/Layout'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 
 const Catalog = lazy(() => import('./pages/Catalog'))
+const readPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
+const homeDescription = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? ''
 
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const path = useLocationValue(readPath)
   const home = path === '/'
   const catalog = catalogAvailable && path === '/catalogo'
   const project = visibleProjects.find(item => path === '/proyectos/' + item.slug)
@@ -17,12 +20,13 @@ export default function App() {
     document.title = home ? 'Bustelo Herrería | Herrería de obra en La Plata' : title + ' | Bustelo Herrería'
     if (catalog) document.querySelector('meta[name="description"]')?.setAttribute('content', 'Catálogo de trabajos de herrería a medida de Bustelo Herrería.')
     if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.summary)
+    if (home) document.querySelector('meta[name="description"]')?.setAttribute('content', homeDescription)
     const hash = window.location.hash.slice(1)
     if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
   }, [home, project, catalog])
   return <div id="top">
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header home={home} catalog={catalog} />
+    <Header key={path} home={home} catalog={catalog} />
     <main id="contenido" tabIndex={-1}>
       {home ? <Home /> : catalog ? <Suspense fallback={<p className="shell" role="status">Cargando catálogo…</p>}><Catalog /></Suspense>
         : project ? <ProjectDetail project={project} /> : <section className="shell missing">

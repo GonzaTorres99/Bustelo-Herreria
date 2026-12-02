@@ -1,8 +1,7 @@
-import { Arrow, Contact } from '../components/Layout'
-import { catalogAvailable } from '../data/catalog'
+import { Contact } from '../components/Layout'
+import { Specialties } from '../components/Specialties'
 import { ProjectCard } from '../components/ProjectCard'
 import { visibleProjects } from '../data/projects'
-import { specialties } from '../data/specialties'
 import heroSmall from '../assets/estructura-640.webp'
 import heroLarge from '../assets/estructura-1280.webp'
 
@@ -26,19 +25,7 @@ export default function Home() {
       {visibleProjects.length ? visibleProjects.map(project => <ProjectCard key={project.slug} project={project} />)
         : <p className="empty-projects">Para conocer antecedentes de obra, <a className="inline-link" href="#contacto">contactá al taller</a>.</p>}
     </section>
-    <section id="especialidades" tabIndex={-1} aria-labelledby="specialties-title" className="specialties band">
-      <div className="shell">
-        <div className="section-head"><h2 id="specialties-title">Especialidades</h2><p>Soluciones en metal para la estructura, los accesos y las terminaciones de obra.</p></div>
-        <div className="specialty-grid">{specialties.map(group => <article key={group.image}>
-          <img src={group.image} alt={group.alt} loading="lazy" width="720" height="720" />
-          <div className="specialty-copy">{group.items.map(item => <div className="specialty-item" key={item.name}>
-            <h3>{item.name}</h3><p>{item.description}</p>
-          </div>)}</div>
-        </article>)}</div>
-        <p className="image-credit">Imágenes ilustrativas de las especialidades.</p>
-        {catalogAvailable && <a className="text-link" href="/catalogo">Ver catálogo de trabajos <Arrow /></a>}
-      </div>
-    </section>
+    <Specialties />
     <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">
       <div className="shell about-grid">
         <div><h2 id="about-title">Nosotros</h2>

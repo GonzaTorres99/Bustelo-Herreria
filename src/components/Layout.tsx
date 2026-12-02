@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import horizontalLogo from '../assets/marca/bustelo-horizontal-oscuro.png'
 import { catalogAvailable } from '../data/catalog'
+import { followCatalogLink } from '../data/catalogNavigation'
 
 export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'down' | 'left' }) {
   return <svg className={'arrow arrow-' + direction} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -48,8 +49,9 @@ export function Header({ home, catalog }: { home: boolean; catalog: boolean }) {
       <nav id="main-nav" aria-label="Navegación principal" className={open ? 'nav open' : 'nav'}>
         {links.map(([id, label]) => <a key={id} href={id === 'catalogo' ? '/catalogo' : '/#' + id}
           aria-current={active === id ? (catalog ? 'page' : 'location') : undefined}
-          className={id === 'contacto' ? 'nav-contact' : 'nav-link'} onClick={() => {
+          className={id === 'contacto' ? 'nav-contact' : 'nav-link'} onClick={event => {
             setOpen(false)
+            if (id === 'catalogo') return followCatalogLink(event)
             if (home) document.getElementById(id)?.focus({ preventScroll: true })
           }}>{label}</a>)}
       </nav>

@@ -1,19 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Arrow } from '../components/Layout'
 import { CatalogExplorer } from '../components/CatalogExplorer'
-import { categories, localReview, publishedWorks, type CatalogWork, type Category } from '../data/catalog'
+import { categories, type CatalogWork, type Category } from '../data/catalog'
+import { navigateCatalog, useLocationValue } from '../data/catalogNavigation'
+import { representative } from '../data/specialties'
+import { useCatalogWorks } from '../data/useCatalogWorks'
 import '../styles/catalog.css'
 
-async function loadWorks(): Promise<CatalogWork[]> {
-  if (!localReview) return publishedWorks
-  const response = await fetch('/__catalogo-local/trabajos')
-  if (!response.ok) throw new Error('Catálogo local no disponible')
-  const review: CatalogWork[] = await response.json()
-  const publishedIds = new Set(publishedWorks.map(work => work.id))
-  return [...publishedWorks, ...review.filter(work => !publishedIds.has(work.id))]
-}
-
-const catalog = loadWorks()
 const filterOptions = [
   { id: 'all' as const, label: 'Todos' },
   ...(Object.keys(categories) as Category[]).map(id => ({ id, label: categories[id] })),
@@ -34,28 +27,48 @@ function CatalogOverview({ works, onSelect }: { works: CatalogWork[]; onSelect: 
     </li>)}</ul>
 }
 
-type Selection = { category: Category | 'all'; workId?: string }
+const readSearch = () => window.location.search
 
 export default function Catalog() {
-  const [works, setWorks] = useState<CatalogWork[] | null>(localReview ? null : publishedWorks)
-  const [failed, setFailed] = useState(false)
-  const [selection, setSelection] = useState<Selection | null>(null)
+  const { works, status } = useCatalogWorks()
+  const search = useLocationValue(readSearch)
   const filters = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    let mounted = true
-    catalog.then(items => { if (mounted) setWorks(items) }, () => { if (mounted) setFailed(true) })
-    return () => { mounted = false }
-  }, [])
+  const params = new URLSearchParams(search)
+  const requested = params.get('categoria')
+  const requestedWork = params.get('trabajo')
+  const availableCategories = new Set(works.map(item => item.category))
+  const category = requested === 'all' ? 'all' : works.find(item => item.category === requested)?.category
+    ?? (availableCategories.has('escaleras') ? 'escaleras' : works[0]?.category)
+  const visible = works.filter(item => category === 'all' || item.category === category)
+  const work = category && category !== 'all'
+    ? visible.find(item => requested === category && item.id === requestedWork) ?? representative(visible, category)
+    : undefined
 
-  const initial = works?.find(work => work.category === 'escaleras' && work.id === 'escalera-01') ?? works?.[0]
-  const category = selection?.category ?? initial?.category
-  const visible = (works ?? []).filter(work => category === 'all' || work.category === category)
-  const activeId = selection ? selection.workId : initial?.id
-  const work = visible.find(item => item.id === activeId) ?? visible[0]
-  const availableCategories = new Set(works?.map(item => item.category))
+  // Una URL válida y breve puede omitir el trabajo. Corregir enlaces caducos sin sumar historial.
+  useEffect(() => {
+    if (status !== 'ready' || !category) return
+    const url = new URL(window.location.href)
+    if (url.search !== search) return
+    if (requested !== null || requestedWork !== null) url.searchParams.set('categoria', category)
+    if (requestedWork !== null) {
+      if (work) url.searchParams.set('trabajo', work.id)
+      else url.searchParams.delete('trabajo')
+    }
+    navigateCatalog(url.href, true)
+  }, [status, search, category, work, requested, requestedWork])
+
+  function select(categoryId: Category | 'all', item?: CatalogWork) {
+    const url = new URL(window.location.href)
+    const nextWork = item ?? (categoryId === 'all' ? undefined : representative(works, categoryId))
+    if (categoryId === category && nextWork?.id === work?.id) return
+    url.searchParams.set('categoria', categoryId)
+    if (item) url.searchParams.set('trabajo', item.id)
+    else url.searchParams.delete('trabajo')
+    navigateCatalog(url.href)
+  }
 
   function openFromOverview(item: CatalogWork) {
-    setSelection({ category: item.category, workId: item.id })
+    select(item.category, item)
     // La tarjeta desaparece. Devolver el foco al filtro que encabeza el trabajo.
     const button = filters.current?.querySelector<HTMLButtonElement>(`[data-category="${item.category}"]`)
     button?.focus({ preventScroll: true })
@@ -71,20 +84,20 @@ export default function Catalog() {
     </header>
     <section aria-label="Trabajos de herrería" className="shell catalog-content">
       <div className="catalog-tools">
-        {works?.length ? <>
+        {works.length ? <>
           <div ref={filters} role="group" aria-label="Filtrar por categoría" className="catalog-filters">
             {filterOptions.filter(item => item.id === 'all' || availableCategories.has(item.id)).map(item =>
               <button key={item.id} type="button" data-category={item.id} aria-pressed={item.id === category}
-                onClick={() => setSelection({ category: item.id })}>{item.label}</button>)}
+                onClick={() => select(item.id)}>{item.label}</button>)}
           </div>
           <p className="catalog-count">{visible.length === 1 ? '1 trabajo' : visible.length + ' trabajos'}</p>
-        </> : <p role="status" className="catalog-message">{failed
+        </> : <p role="status" className="catalog-message">{status === 'error'
           ? 'No se pudo cargar el catálogo. Volvé a cargar la página para reintentar.'
-          : works ? 'Todavía no hay trabajos disponibles.' : 'Cargando trabajos…'}</p>}
+          : status === 'ready' ? 'Todavía no hay trabajos disponibles.' : 'Cargando trabajos…'}</p>}
       </div>
       {category === 'all' ? <CatalogOverview works={visible} onSelect={openFromOverview} />
         : work && <CatalogExplorer works={visible} work={work}
-          onSelect={item => setSelection({ category: item.category, workId: item.id })} />}
+          onSelect={item => select(item.category, item)} />}
     </section>
     <section className="shell catalog-contact" aria-labelledby="catalog-contact-title">
       <h2 id="catalog-contact-title">¿Tenés otro trabajo en mente?</h2>
