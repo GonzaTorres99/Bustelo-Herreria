@@ -18,6 +18,8 @@ function reviewData(root) {
   const files = new Map()
   if (!existsSync(inventory)) return { works: [], files }
   const { trabajos, fotografias } = JSON.parse(readFileSync(inventory, 'utf8').replace(/^\uFEFF/, ''))
+  const copyFile = resolve(directory, 'descripciones.json')
+  const descriptions = existsSync(copyFile) ? JSON.parse(readFileSync(copyFile, 'utf8').replace(/^\uFEFF/, '')) : {}
   const selected = new Map(fotografias.filter(photo =>
     photo.estado_seleccion === 'seleccionada_editorial' && !withheld.has(photo.id)
   ).map(photo => [photo.id, photo]))
@@ -47,7 +49,8 @@ function reviewData(root) {
     if (!item) return []
     const cover = photoData(item.foto_principal_id)
     if (!cover) return []
-    return [{ id, title: item.titulo_provisional, category: item.categoria, cover,
+    const description = descriptions[id]
+    return [{ id, title: item.titulo_provisional, category: item.categoria, cover, description,
       photos: item.fotos_complementarias_ids.map(photoData).filter(Boolean),
       review: 'provisional', publication: 'pending' }]
   })

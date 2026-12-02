@@ -23,6 +23,8 @@ export interface CatalogWork {
   id: string
   category: Category
   title: string
+  description?: string
+  details?: readonly { label: string; value: string }[]
   cover: CatalogPhoto
   photos: CatalogPhoto[]
   review: 'provisional' | 'confirmed'
