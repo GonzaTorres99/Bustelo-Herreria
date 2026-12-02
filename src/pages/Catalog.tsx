@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import { Arrow } from '../components/Layout'
 import { PhotoViewer } from '../components/PhotoViewer'
 import { categories, localReview, publishedWorks, type CatalogWork, type Category } from '../data/catalog'
@@ -20,15 +20,10 @@ async function loadWorks(): Promise<CatalogWork[]> {
 // La página se importa al entrar en la ruta. StrictMode comparte esta lectura.
 const catalog = loadWorks()
 
-// Una fila usa la misma altura de foto, repartiendo el ancho según cada original.
-// Las plazas vacías conservan su espacio al filtrar una categoría corta.
-function rowShare(works: CatalogWork[], index: number, columns: number) {
-  const start = index - index % columns
-  const row = works.slice(start, start + columns)
-  const total = row.reduce((sum, { cover }) => sum + cover.width / cover.height, columns - row.length)
-  const { cover } = works[index]
-  return (cover.width / cover.height) / total
-}
+const filterOptions = [
+  { id: 'all' as const, label: 'Todos' },
+  ...(Object.keys(categories) as Category[]).map(id => ({ id, label: categories[id] })),
+]
 
 export default function Catalog() {
   const [works, setWorks] = useState<CatalogWork[] | null>(localReview ? null : publishedWorks)
@@ -41,38 +36,39 @@ export default function Catalog() {
     return () => { mounted = false }
   }, [])
   const visible = (works ?? []).filter(work => filter === 'all' || work.category === filter)
-  const filters = (Object.keys(categories) as Category[]).map(id => ({
-    id, label: categories[id], count: works?.filter(work => work.category === id).length ?? 0,
-  })).filter(item => item.count > 0)
+  const availableCategories = new Set(works?.map(work => work.category))
+  const status = failed ? 'No se pudo cargar el catálogo. Volvé a cargar la página para reintentar.'
+    : !works ? 'Cargando trabajos…' : !works.length ? 'Todavía no hay trabajos disponibles.'
+    : visible.length === 1 ? '1 trabajo' : visible.length + ' trabajos'
 
   return <>
     <header className="catalog-heading">
       <div className="shell">
         <h1><span>Catálogo</span> de&nbsp;trabajos</h1>
-        <p>Herrería a medida para distintos espacios y necesidades.</p>
+        <p>Una selección de trabajos de herrería a medida.</p>
       </div>
     </header>
     <section aria-label="Trabajos de herrería" className="shell catalog-content">
-      {works?.length ? <div role="group" aria-label="Filtrar por categoría" className="catalog-filters">
-        {[{ id: 'all' as const, label: 'Todos', count: works.length }, ...filters].map(item =>
-          <button key={item.id} type="button" aria-pressed={item.id === filter} onClick={() => setFilter(item.id)}>
-            {item.label} <span>{item.count}</span>
-          </button>)}
-      </div> : null}
-      <p role="status" className={visible.length ? 'sr-only' : ''}>
-        {failed ? 'No se pudo cargar el catálogo. Volvé a cargar la página para reintentar.'
-          : !works ? 'Cargando trabajos…' : !works.length ? 'Todavía no hay trabajos disponibles.'
-          : visible.length + (visible.length === 1 ? ' ficha disponible' : ' fichas disponibles')}
-      </p>
+      <div className="catalog-tools">
+        {works?.length ? <div role="group" aria-label="Filtrar por categoría" className="catalog-filters">
+          {filterOptions.filter(item => item.id === 'all' || availableCategories.has(item.id)).map(item =>
+            <button key={item.id} type="button" aria-pressed={item.id === filter} onClick={() => setFilter(item.id)}>
+              {item.label}
+            </button>)}
+        </div> : null}
+        <p role="status" className={works?.length ? 'catalog-count' : 'catalog-message'}>{status}</p>
+      </div>
       <ul className="catalog-grid">{visible.map((work, index) =>
-        <li key={work.id} style={{
-          '--share-three': rowShare(visible, index, 3), '--share-two': rowShare(visible, index, 2),
-        } as CSSProperties}>
+        <li key={work.id}>
           <button className="catalog-card" type="button" aria-haspopup="dialog" aria-label={'Ampliar. ' + work.title}
             onClick={event => setSelection({ work, button: event.currentTarget })}>
             <img src={work.cover.src} alt={work.cover.alt} width={work.cover.width} height={work.cover.height}
               style={{ objectFit: work.cover.framing }} loading={index === 0 ? 'eager' : 'lazy'} />
-            <span className="catalog-caption">{work.title}<Arrow direction="up" /></span>
+            <span className="catalog-caption">
+              {filter === 'all' && <span className="catalog-category">{categories[work.category]}</span>}
+              <span className="catalog-title">{work.title}</span>
+              <span className="catalog-open" aria-hidden="true"><Arrow direction="up" /></span>
+            </span>
           </button>
         </li>)}</ul>
     </section>
