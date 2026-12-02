@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:revision": "tsc -b && vite build --mode revision",
+    "build:revision-cliente": "tsc -b && vite build --mode revision-cliente",
     "preview": "vite preview"
   },
   "dependencies": {

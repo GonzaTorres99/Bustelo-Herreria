@@ -36,5 +36,5 @@ const commercialWorks: CatalogWork[] = []
 export const publishedWorks = commercialWorks.filter(work =>
   work.review === 'confirmed' && work.publication === 'authorized' &&
   [work.cover, ...work.photos].every(photo => photo.publication === 'authorized'))
-export const localReview = import.meta.env.LOCAL_CATALOG_REVIEW === true
-export const catalogAvailable = localReview || publishedWorks.length > 0
+export const catalogReviewUrl = import.meta.env.CATALOG_REVIEW_URL as string
+export const catalogAvailable = Boolean(catalogReviewUrl) || publishedWorks.length > 0

@@ -58,6 +58,22 @@ function reviewData(root) {
 }
 
 /** @returns {import('vite').Plugin} */
+export function staticCatalogReview() {
+  return {
+    name: 'catalog-static-review',
+    apply: (_config, { command, mode }) => command === 'build' && mode === 'revision-cliente',
+    generateBundle() {
+      const { works, files } = reviewData(process.cwd())
+      if (works.length === 0) this.error('No hay trabajos locales para compilar la revisión del cliente.')
+      this.emitFile({ type: 'asset', fileName: prefix.slice(1) + 'trabajos.json', source: JSON.stringify(works) })
+      for (const [url, path] of files) {
+        this.emitFile({ type: 'asset', fileName: url.slice(1), source: readFileSync(path) })
+      }
+    },
+  }
+}
+
+/** @returns {import('vite').Plugin} */
 export function catalogReview() {
   return {
     name: 'catalog-local-review',

@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { localReview, publishedWorks, type CatalogWork } from './catalog'
+import { catalogReviewUrl, publishedWorks, type CatalogWork } from './catalog'
 
 type CatalogData = { works: CatalogWork[]; status: 'loading' | 'ready' | 'error' }
-const initial: CatalogData = { works: publishedWorks, status: localReview ? 'loading' : 'ready' }
+const initial: CatalogData = { works: publishedWorks, status: catalogReviewUrl ? 'loading' : 'ready' }
 let cached: CatalogData = initial
 let pending: Promise<CatalogData> | undefined
 
 async function loadReview(): Promise<CatalogData> {
-  const response = await fetch('/__catalogo-local/trabajos')
+  const response = await fetch(catalogReviewUrl)
   if (!response.ok) throw new Error('Catálogo local no disponible')
   const review: CatalogWork[] = await response.json()
   const publishedIds = new Set(publishedWorks.map(work => work.id))
@@ -17,7 +17,7 @@ async function loadReview(): Promise<CatalogData> {
 export function useCatalogWorks() {
   const [data, setData] = useState(() => cached)
   useEffect(() => {
-    if (!localReview) return
+    if (!catalogReviewUrl) return
     if (cached.status === 'ready') {
       setData(cached)
       return
