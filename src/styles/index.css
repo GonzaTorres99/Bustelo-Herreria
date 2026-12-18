@@ -113,6 +113,29 @@ p, dd { text-wrap: pretty; }
 .editor-note { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .editor-note { border-left: 2px solid var(--accent); padding-left: 10px; margin-block: 14px 6px; }
 .empty-projects { margin-top: 18px; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 2.3vw, 38px) clamp(16px, 1.8vw, 28px);
+  margin-top: clamp(28px, 3vw, 48px);
+}
+.projects:has(.project-grid) .project-photo img { aspect-ratio: 1.75; object-position: center 55%; }
+.projects:has(.project-grid) .project-copy h3 { text-wrap: balance; }
+.project-tile a { display: block; }
+.project-tile img { width: 100%; aspect-ratio: 1.67; object-fit: cover; background: var(--surface-soft); }
+.project-tile h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: clamp(19px, 1.6vw, 26px);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.project-tile .arrow { align-self: flex-start; color: var(--accent); width: 1em; height: 1em; }
+.project-tile a:is(:hover, :focus-visible) h3 { color: var(--accent); }
 
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr); gap: clamp(24px, 4.3vw, 72px); align-items: end; }
 
@@ -141,6 +164,7 @@ p, dd { text-wrap: pretty; }
 @media (min-width: 721px) and (max-width: 1000px) {
   .project-card { grid-template-columns: 1.05fr 1fr; }
   .project-photo img { aspect-ratio: 1.28; }
+  .projects:has(.project-grid) .project-photo img { aspect-ratio: 1.28; }
   .about-grid { grid-template-columns: 1.1fr 1fr; }
 }
 @media (max-width: 720px) {
@@ -162,6 +186,9 @@ p, dd { text-wrap: pretty; }
   .hero-figure img { object-position: center 45%; }
   .project-photo img { aspect-ratio: 1.65; }
   .project-card { gap: 18px; }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .project-tile img { aspect-ratio: 4 / 3; }
+  .project-tile h3 { font-size: clamp(16px, 4.3vw, 20px); margin-top: 9px; gap: 2px; }
   .about-grid { gap: 16px; }
   .about h2 { margin-bottom: 13px; }
   .about-story .text-link { margin-top: 8px; }

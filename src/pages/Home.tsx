@@ -22,8 +22,11 @@ export default function Home() {
     </section>
     <section id="proyectos" tabIndex={-1} aria-labelledby="projects-title" className="shell section projects">
       <h2 id="projects-title">Proyectos destacados</h2>
-      {visibleProjects.length ? visibleProjects.map(project => <ProjectCard key={project.slug} project={project} />)
+      {visibleProjects.length ? <ProjectCard project={visibleProjects[0]} />
         : <p className="empty-projects">Para conocer antecedentes de obra, <a className="inline-link" href="#contacto">contactá al taller</a>.</p>}
+      {visibleProjects.length > 1 && <div className="project-grid">
+        {visibleProjects.slice(1).map(project => <ProjectCard compact key={project.slug} project={project} />)}
+      </div>}
     </section>
     <Specialties />
     <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">

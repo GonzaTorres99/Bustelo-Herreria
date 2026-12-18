@@ -2,6 +2,7 @@ import { createReadStream, existsSync, readFileSync } from 'node:fs'
 import { resolve, sep } from 'node:path'
 
 const prefix = '/__catalogo-local/'
+const stationReference = 'images/proyectos/estacion-la-plata/referencia-interior-01.jpg'
 const localHosts = new Set(['localhost', '127.0.0.1', '[::1]', '::1'])
 const localAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])
 const order = [
@@ -11,6 +12,10 @@ const order = [
 ]
 // F61 tiene un domicilio visible. El vínculo de F13 y F14 con F10 sigue en revisión.
 const withheld = new Set(['F61', 'F13', 'F14'])
+
+export function hasCatalog() {
+  return existsSync(resolve('.preparacion-catalogo/inventario.json'))
+}
 
 function reviewData(root) {
   const directory = resolve(root, '.preparacion-catalogo')
@@ -58,11 +63,14 @@ function reviewData(root) {
 }
 
 /** @returns {import('vite').Plugin} */
-export function staticCatalogReview() {
+export function staticClientReview(includeCatalog) {
   return {
-    name: 'catalog-static-review',
-    apply: (_config, { command, mode }) => command === 'build' && mode === 'revision-cliente',
+    name: 'client-static-review',
+    apply: (_config, { command, mode }) => command === 'build' && ['revision', 'revision-cliente'].includes(mode),
     generateBundle() {
+      // Única referencia pública del prototipo en ambos modos de revisión.
+      this.emitFile({ type: 'asset', fileName: stationReference, source: readFileSync(resolve('public', stationReference)) })
+      if (!includeCatalog) return
       const { works, files } = reviewData(process.cwd())
       if (works.length === 0) this.error('No hay trabajos locales para compilar la revisión del cliente.')
       this.emitFile({ type: 'asset', fileName: prefix.slice(1) + 'trabajos.json', source: JSON.stringify(works) })
@@ -82,7 +90,8 @@ export function catalogReview() {
       // En Windows el proyecto y la carpeta de originales tienen el mismo nombre.
       const originals = resolve(config.root ?? '.', 'bustelo herreria').replaceAll(sep, '/')
       return { server: { fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**',
-        '**/.preparacion-catalogo/**', originals + '/**'] } } }
+        '**/.preparacion-catalogo/**', '**/.auditoria-proyectos-destacados/**',
+        '**/.preparacion-proyectos-destacados/**', '**/public/fotos herreria bustelo/**', originals + '/**'] } } }
     },
     configureServer(server) {
       if (!localHosts.has(server.config.server.host)) {
