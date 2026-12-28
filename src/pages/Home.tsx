@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../components/useScrollReveal'
 import { Contact } from '../components/Layout'
 import { Specialties } from '../components/Specialties'
 import { ProjectCard } from '../components/ProjectCard'
@@ -6,6 +7,7 @@ import heroSmall from '../assets/estructura-640.webp'
 import heroLarge from '../assets/estructura-1280.webp'
 
 export default function Home() {
+  useScrollReveal()
   return <>
     <section id="inicio" tabIndex={-1} aria-labelledby="hero-title" className="hero">
       <div className="hero-copy">
@@ -21,7 +23,7 @@ export default function Home() {
       </figure>
     </section>
     <section id="proyectos" tabIndex={-1} aria-labelledby="projects-title" className="shell section projects">
-      <h2 id="projects-title">Proyectos destacados</h2>
+      <h2 data-reveal id="projects-title">Proyectos destacados</h2>
       {visibleProjects.length ? <ProjectCard project={visibleProjects[0]} />
         : <p className="empty-projects">Para conocer antecedentes de obra, <a className="inline-link" href="#contacto">contactá al taller</a>.</p>}
       {visibleProjects.length > 1 && <div className="project-grid">
@@ -31,9 +33,9 @@ export default function Home() {
     <Specialties />
     <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">
       <div className="shell about-grid">
-        <div><h2 id="about-title">Nosotros</h2>
+        <div data-reveal><h2 id="about-title">Nosotros</h2>
           <p className="about-lead">Más de treinta años de oficio en La Plata.</p></div>
-        <div className="about-story"><p>En Bustelo Herrería trabajamos el metal a medida. Desde nuestro taller acompañamos a empresas y particulares con estructuras para techos, carpintería metálica y herrería de obra.</p>
+        <div data-reveal className="about-story"><p>En Bustelo Herrería trabajamos el metal a medida. Desde nuestro taller acompañamos a empresas y particulares con estructuras para techos, carpintería metálica y herrería de obra.</p>
           <a href="#contacto" className="text-link">Hablar con el taller</a></div>
       </div>
     </section>

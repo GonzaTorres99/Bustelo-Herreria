@@ -27,7 +27,7 @@ export function Gallery({ cover, photos, children }: GalleryProps) {
     <figure className="detail-cover">
       <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} fetchPriority="high"
         {...responsivePhoto(cover, pair ? half : full)}
-        style={{ objectPosition: cover.focalPoint }} />
+        style={{ objectPosition: cover.focalPoint, aspectRatio: pair ? cover.width + ' / ' + cover.height : undefined }} />
       <figcaption>
         {cover.caption ? <p>{cover.caption}</p> : null}
         <button type="button" className="detail-photo-trigger" aria-haspopup="dialog"
@@ -38,10 +38,10 @@ export function Gallery({ cover, photos, children }: GalleryProps) {
     {children}
 
     {canNavigate ? <section className="detail-gallery" aria-labelledby="project-gallery-title">
-      <h2 id="project-gallery-title" className={pair ? 'sr-only' : undefined}>Galería fotográfica</h2>
+      <h2 data-reveal={!pair || undefined} id="project-gallery-title" className={pair ? 'sr-only' : undefined}>Galería fotográfica</h2>
       <div className="detail-gallery-grid">{images.slice(1).map((item, index) => {
         const panorama = item.width > item.height * 3
-        return <figure key={item.src} className={panorama ? 'panorama' : undefined}>
+        return <figure data-reveal key={item.src} className={panorama ? 'panorama' : undefined}>
           <button type="button" className="detail-gallery-thumb" aria-haspopup="dialog" aria-label={'Ampliar imagen. ' + item.alt}
             onClick={event => openImage(index + 1, event.currentTarget)}>
             <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy"

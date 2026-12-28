@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useScrollReveal } from '../components/useScrollReveal'
 import { Arrow } from '../components/Layout'
 import { CatalogExplorer } from '../components/CatalogExplorer'
 import { categories, type CatalogWork, type Category } from '../data/catalog'
@@ -13,8 +14,9 @@ const filterOptions = [
 ]
 
 function CatalogOverview({ works, onSelect }: { works: CatalogWork[]; onSelect: (work: CatalogWork) => void }) {
+  useScrollReveal()
   return <ul className="catalog-grid">{works.map((work, index) =>
-    <li key={work.id}>
+    <li data-reveal key={work.id}>
       <button className="catalog-card" type="button" aria-label={'Ver trabajo. ' + work.title} onClick={() => onSelect(work)}>
         <img src={work.cover.src} alt={work.cover.alt} width={work.cover.width} height={work.cover.height}
           style={{ objectFit: work.cover.framing }} loading={index === 0 ? 'eager' : 'lazy'} />
@@ -43,6 +45,18 @@ export default function Catalog() {
   const work = category && category !== 'all'
     ? visible.find(item => requested === category && item.id === requestedWork) ?? representative(visible, category)
     : undefined
+
+  // Mantener la opción activa a la vista sin desplazar la página al volver del historial.
+  useLayoutEffect(() => {
+    const rail = filters.current
+    const active = rail?.querySelector('button[aria-pressed="true"]')
+    if (!rail || !active) return
+    const bounds = rail.getBoundingClientRect()
+    const item = active.getBoundingClientRect()
+    if (item.left < bounds.left || item.right > bounds.right) {
+      rail.scrollLeft += (item.left + item.right - bounds.left - bounds.right) / 2
+    }
+  }, [category])
 
   // Una URL válida y breve puede omitir el trabajo. Corregir enlaces caducos sin sumar historial.
   useEffect(() => {
@@ -82,7 +96,7 @@ export default function Catalog() {
         <p>Una selección de trabajos de herrería a medida.</p>
       </div>
     </header>
-    <section aria-label="Trabajos de herrería" className="shell catalog-content">
+    <section aria-label="Trabajos de herrería" className="shell catalog-content" aria-busy={status === 'loading'}>
       <div className="catalog-tools">
         {works.length ? <>
           <div ref={filters} role="group" aria-label="Filtrar por categoría" className="catalog-filters">

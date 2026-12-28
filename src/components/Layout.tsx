@@ -32,11 +32,20 @@ export function Header({ home, catalog }: { home: boolean; catalog: boolean }) {
     function highlight() {
       const reached = sections.filter(section => section.getBoundingClientRect().top <= 150)
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-      setActive(atEnd ? 'contacto' : reached.at(-1)?.id ?? 'inicio')
+      // En pantallas altas Nosotros y Contacto pueden compartir el final del recorrido.
+      const aboutAtEnd = atEnd && window.location.hash === '#nosotros'
+        && (document.getElementById('nosotros')?.getBoundingClientRect().top ?? 0) >= 64
+      setActive(aboutAtEnd ? 'nosotros' : atEnd ? 'contacto' : reached.at(-1)?.id ?? 'inicio')
     }
     highlight()
     window.addEventListener('scroll', highlight, { passive: true })
-    return () => window.removeEventListener('scroll', highlight)
+    window.addEventListener('resize', highlight)
+    window.addEventListener('hashchange', highlight)
+    return () => {
+      window.removeEventListener('scroll', highlight)
+      window.removeEventListener('resize', highlight)
+      window.removeEventListener('hashchange', highlight)
+    }
   }, [home])
   return <header className="site-header" onKeyDown={event => {
     if (open && event.key === 'Escape') { setOpen(false); toggle.current?.focus() }
@@ -44,7 +53,9 @@ export function Header({ home, catalog }: { home: boolean; catalog: boolean }) {
     <div className="shell header-inner">
       <Wordmark />
       <button type="button" className="menu-toggle" ref={toggle} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
-        {open ? 'Cerrar' : 'Menú'} <span aria-hidden="true">{open ? '×' : '☰'}</span>
+        {open ? 'Cerrar' : 'Menú'} <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8">
+          <path d={open ? 'M3 3l14 14M17 3L3 17' : 'M1 4h18M1 10h18M1 16h18'} />
+        </svg>
       </button>
       <nav id="main-nav" aria-label="Navegación principal" className={open ? 'nav open' : 'nav'}>
         {links.map(([id, label]) => <a key={id} href={id === 'catalogo' ? '/catalogo' : '/#' + id}
@@ -62,11 +73,11 @@ export function Header({ home, catalog }: { home: boolean; catalog: boolean }) {
 export function Contact() {
   return <section id="contacto" tabIndex={-1} aria-labelledby="contact-title" className="contact band">
     <div className="shell contact-grid">
-      <div className="contact-intro"><h2 id="contact-title">Contacto</h2>
+      <div data-reveal className="contact-intro"><h2 id="contact-title">Contacto</h2>
         <p>¿Tenés un proyecto en obra o en etapa de presupuesto? Compartinos los planos y el alcance de los trabajos.</p>
         <a className="button" href="mailto:busteloherreria@hotmail.com?subject=Consulta%20comercial%20de%20obra">Consultar por una obra</a>
       </div>
-      <dl className="facts">
+      <dl data-reveal className="facts">
         <div><dt>Correo</dt><dd><a href="mailto:busteloherreria@hotmail.com">busteloherreria@hotmail.com</a></dd></div>
         <div><dt>Teléfono</dt><dd><a href="tel:+542214636988">+54 221 463 6988</a></dd></div>
         <div><dt>Taller</dt><dd>
@@ -76,7 +87,7 @@ export function Contact() {
           </a>
         </dd></div>
       </dl>
-      <div className="contact-location">
+      <div data-reveal className="contact-location">
         <iframe src={workshopMap} title="Google Maps: taller de Herrería Bustelo en La Plata"
           loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>

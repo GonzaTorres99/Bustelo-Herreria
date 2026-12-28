@@ -21,14 +21,21 @@ export default function App() {
     if (catalog) document.querySelector('meta[name="description"]')?.setAttribute('content', 'Catálogo de trabajos de herrería a medida de Bustelo Herrería.')
     if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.summary)
     if (home) document.querySelector('meta[name="description"]')?.setAttribute('content', homeDescription)
-    const hash = window.location.hash.slice(1)
-    if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
   }, [home, project, catalog])
+
+  // Solo en la carga inicial. Al volver del catálogo el navegador recupera la posición.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (hash && navigation?.type !== 'back_forward') {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
   return <div id="top">
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header key={path} home={home} catalog={catalog} />
     <main id="contenido" tabIndex={-1}>
-      {home ? <Home /> : catalog ? <Suspense fallback={<p className="shell" role="status">Cargando catálogo…</p>}><Catalog /></Suspense>
+      {home ? <Home /> : catalog ? <Suspense fallback={<p className="shell catalog-loading" role="status">Cargando catálogo…</p>}><Catalog /></Suspense>
         : project ? <ProjectDetail project={project} /> : <section className="shell missing">
         <h1>Página no disponible</h1><a className="button" href="/">Volver al inicio</a>
       </section>}

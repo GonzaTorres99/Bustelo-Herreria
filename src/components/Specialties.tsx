@@ -15,7 +15,7 @@ export function Specialties() {
 
   return <section id="especialidades" tabIndex={-1} aria-labelledby="specialties-title" className="specialties band">
     <div className="shell">
-      <header className="specialties-heading">
+      <header data-reveal className="specialties-heading">
         <div><h2 id="specialties-title">Especialidades</h2>
           <p>Herrería a medida para conectar espacios, resolver accesos y equipar la obra.</p></div>
         {works.length > 0 ? <a className="text-link" href={catalogHref('all')} onClick={followCatalogLink}>
@@ -30,7 +30,7 @@ export function Specialties() {
             const caption = <span className="specialties-caption">
               <span>{categories[category]}</span><span className={work ? undefined : 'invisible'}><Arrow direction="up" /></span>
             </span>
-            return <li key={category} style={{ '--ratio': ratio } as CSSProperties}>
+            return <li data-reveal key={category} style={{ '--ratio': ratio } as CSSProperties}>
               {work && photo ? <a href={catalogHref(category, work.id)} onClick={followCatalogLink}
                 aria-label={'Explorar ' + categories[category]}>
                 <span className="specialties-frame" data-portrait={ratio < 1}>
@@ -44,7 +44,7 @@ export function Specialties() {
           <div key={category}><dt>{categories[category]}</dt><dd>{description}</dd></div>
         )}</dl>}
       </div>
-      <aside className="specialties-workshop" aria-labelledby="workshop-title">
+      <aside data-reveal className="specialties-workshop" aria-labelledby="workshop-title">
         <div><h3 id="workshop-title">Estructuras metálicas y herrería de obra</h3>
           <p>Consultá por estructuras para techos, rejas, cerramientos y otros trabajos especiales a medida.</p></div>
         <a className="button" href="#contacto">Consultar al taller <Arrow /></a>

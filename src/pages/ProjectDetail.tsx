@@ -1,8 +1,10 @@
+import { useScrollReveal } from '../components/useScrollReveal'
 import { readyForPublication, visibleProjects, type Project } from '../data/projects'
 import { Gallery } from '../components/Gallery'
 import { Arrow } from '../components/Layout'
 
 export default function ProjectDetail({ project }: { project: Project }) {
+  useScrollReveal()
   const facts = [
     { label: 'Ubicación', value: project.location },
     { label: 'Obra integral', value: project.overallPeriod },
@@ -37,7 +39,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
 
       <Gallery cover={project.cover} photos={project.gallery}>
         {(project.description || showScope) && <div className="detail-story">
-          {project.description && <section className="detail-text" aria-labelledby="project-overview-title">
+          {project.description && <section data-reveal className="detail-text" aria-labelledby="project-overview-title">
             <h2 id="project-overview-title">La obra</h2>
             <div>
               <p>{project.description}</p>
@@ -45,7 +47,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </div>
           </section>}
 
-          {showScope && <section className="detail-text" aria-labelledby="project-scope-title">
+          {showScope && <section data-reveal className="detail-text" aria-labelledby="project-scope-title">
             <h2 id="project-scope-title">Participación de Bustelo</h2>
             {scope ? <div>
               <p>{scope}</p>
@@ -57,7 +59,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         </div>}
       </Gallery>
 
-      {otherProjects.length > 0 ? <section className="detail-related" aria-labelledby="related-projects-title">
+      {otherProjects.length > 0 ? <section data-reveal className="detail-related" aria-labelledby="related-projects-title">
         <h2 id="related-projects-title">Otros proyectos</h2>
         <ul>{otherProjects.map(item => <li key={item.slug}>
           <a href={'/proyectos/' + item.slug}>{item.name} <Arrow /></a>
@@ -65,7 +67,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
       </section> : null}
     </article>
     <section id="contacto" tabIndex={-1} aria-labelledby="project-contact-title" className="detail-contact">
-      <div className="shell">
+      <div data-reveal className="shell">
         <div>
           <h2 id="project-contact-title">¿Tenés un proyecto de estas características?</h2>
           <p>Contanos qué necesitás para tu obra y en qué etapa está el proyecto.</p>

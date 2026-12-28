@@ -22,6 +22,7 @@ interface ViewerProps {
 
 export function PhotoViewer({ images, initialIndex, trigger, onClose, title, category, action }: ViewerProps) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const swipe = useRef<{ x: number; y: number } | null>(null)
   const [index, setIndex] = useState(initialIndex)
   const photo = images[index]
   const variant = photo.large ?? photo
@@ -37,6 +38,17 @@ export function PhotoViewer({ images, initialIndex, trigger, onClose, title, cat
 
   function move(step: number) {
     setIndex(current => (current + step + images.length) % images.length)
+  }
+
+  function endSwipe(event: React.TouchEvent<HTMLDivElement>) {
+    const start = swipe.current
+    swipe.current = null
+    if (!start || event.touches.length || (window.visualViewport?.scale ?? 1) > 1) return
+    const { clientX, clientY } = event.changedTouches[0]
+    const dx = clientX - start.x
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(clientY - start.y) * 1.6) {
+      move(dx < 0 ? 1 : -1)
+    }
   }
 
   return <dialog className="project-viewer" ref={dialog} aria-label={title ?? 'Visor de fotografías'}
@@ -56,7 +68,15 @@ export function PhotoViewer({ images, initialIndex, trigger, onClose, title, cat
         </button>
       </div>
       <figure>
-        <div className="project-viewer-image">
+        <div className="project-viewer-image"
+          onTouchStart={event => {
+            const { clientX: x, clientY: y } = event.touches[0]
+            // Respetar los bordes de navegación, el zoom y los gestos con varios dedos.
+            swipe.current = canNavigate && event.touches.length === 1 && x > 28 && x < window.innerWidth - 28
+              ? { x, y } : null
+          }}
+          onTouchCancel={() => { swipe.current = null }}
+          onTouchEnd={endSwipe}>
           <img src={variant.src} alt={photo.alt} width={variant.width} height={variant.height} />
         </div>
         {photo.caption && <figcaption>{photo.caption}</figcaption>}

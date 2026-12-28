@@ -2,6 +2,7 @@
   background: var(--color-ink);
   color: var(--color-paper);
   --accent: var(--color-brand-orange);
+  --accent-active: var(--action-hover);
 }
 
 .specialties-heading, .specialties-workshop {
@@ -47,10 +48,13 @@
   letter-spacing: -.04em;
   line-height: 1.14;
 }
-.specialties-caption > :last-child { align-self: center; }
+.specialties-caption > :last-child { align-self: center; margin-right: 3px; }
 .specialties-caption .arrow { color: var(--color-brand-orange); width: 17px; height: 17px; }
-.specialties-photos a:is(:hover, :focus-visible) .specialties-caption { color: var(--color-brand-orange); }
-.specialties-photos a:hover .specialties-caption > span { text-decoration: underline; text-underline-offset: .2em; }
+.specialties-photos a:focus-visible .specialties-caption { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .specialties-photos a:hover .specialties-caption { color: var(--accent); }
+}
+.specialties-photos a:active .specialties-caption { color: var(--accent-active); }
 .specialties-workshop {
   margin-top: clamp(22px, 2.6vw, 40px);
   border-top: 1px solid var(--line-on-dark);

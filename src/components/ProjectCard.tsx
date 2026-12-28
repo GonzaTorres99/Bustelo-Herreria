@@ -9,14 +9,14 @@ export function ProjectCard({ project, compact = false }: { project: Project; co
   const image = <img src={cover.src} {...responsivePhoto(cover, 'auto, ' + sizes)} alt={cover.alt}
     width={cover.width} height={cover.height} loading="lazy" />
 
-  if (compact) return <article className="project-tile">
+  if (compact) return <article className="project-tile" data-reveal>
     <a href={url} aria-label={project.name}>
-      {image}
+      <span className="project-frame">{image}</span>
       <h3>{project.name} <Arrow direction="up" /></h3>
     </a>
   </article>
 
-  return <article className="project-card">
+  return <article className="project-card" data-reveal>
     <a href={url} className="project-photo" aria-label={'Ver ficha de ' + project.name}>
       {image}
     </a>
