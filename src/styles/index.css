@@ -155,14 +155,6 @@ p, dd { text-wrap: pretty; }
   .project-tile a:hover h3 { color: var(--accent); }
 }
 
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr); gap: clamp(24px, 4.3vw, 72px); align-items: end; }
-
-.about { background: var(--color-brand-orange); color: var(--color-brand-black); --accent: var(--color-ink); --accent-active: var(--color-brand-black); }
-.about h2 { font-size: 18px; letter-spacing: -.02em; margin-bottom: 18px; }
-.about-lead { max-width: 18ch; font-size: clamp(36px, 4vw, 62px); letter-spacing: -.052em; line-height: 1.02; font-weight: 700; text-wrap: balance; }
-.about-story { max-width: 48ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; }
-.about-story .text-link { margin-top: 12px; }
-
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 30px; }
 .contact-intro p { max-width: 42ch; margin-block: 16px 20px; font-size: 17px; line-height: 1.5; color: var(--muted); }
 .contact-quote { margin-top: 8px; }
@@ -195,7 +187,6 @@ p, dd { text-wrap: pretty; }
   .project-card { grid-template-columns: 1.05fr 1fr; }
   .project-photo img { aspect-ratio: 1.28; }
   .projects:has(.project-grid) .project-photo img { aspect-ratio: 1.28; }
-  .about-grid { grid-template-columns: 1.1fr 1fr; }
 }
 @media (max-width: 800px) {
   html { scroll-padding-top: 65px; }
@@ -210,7 +201,7 @@ p, dd { text-wrap: pretty; }
   .nav-contact { margin-top: 6px; }
 }
 @media (max-width: 720px) {
-  .hero, .project-card, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero, .project-card, .contact-grid { grid-template-columns: 1fr; }
   .hero-copy { padding: 35px var(--gutter) 28px; }
   .hero h1 { font-size: clamp(31px, 7.7vw, 48px); }
   .hero h1 span { font-size: clamp(68px, 17.5vw, 98px); }
@@ -222,9 +213,6 @@ p, dd { text-wrap: pretty; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .project-tile img { aspect-ratio: 4 / 3; }
   .project-tile h3 { font-size: clamp(16px, 4.3vw, 20px); line-height: 1.21; margin-top: 10px; gap: 4px; overflow-wrap: anywhere; }
-  .about-grid { gap: 16px; }
-  .about h2 { margin-bottom: 13px; }
-  .about-story .text-link { margin-top: 8px; }
   .contact-grid { gap: 20px; }
   .contact-location { grid-column: auto; grid-row: auto; }
   .contact-location iframe { height: 240px; }

@@ -1,6 +1,7 @@
 import { useScrollReveal } from '../components/useScrollReveal'
 import { Contact } from '../components/Layout'
 import { Specialties } from '../components/Specialties'
+import { About } from '../components/About'
 import { WorkProcess } from '../components/WorkProcess'
 import { ProjectCard } from '../components/ProjectCard'
 import { visibleProjects } from '../data/projects'
@@ -33,14 +34,7 @@ export default function Home() {
     </section>
     <Specialties />
     <WorkProcess />
-    <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">
-      <div className="shell about-grid">
-        <div data-reveal><h2 id="about-title">Nosotros</h2>
-          <p className="about-lead">Más de treinta años de oficio en La Plata.</p></div>
-        <div data-reveal className="about-story"><p>En Bustelo Herrería trabajamos el metal a medida. Desde nuestro taller acompañamos a empresas y particulares con estructuras para techos, carpintería metálica y herrería de obra.</p>
-          <a href="#contacto" className="text-link">Hablar con el taller</a></div>
-      </div>
-    </section>
+    <About />
     <Contact />
   </>
 }
