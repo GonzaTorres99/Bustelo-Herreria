@@ -1,0 +1,57 @@
+.work-process { background: var(--color-paper); }
+.work-process-heading .micro { margin-bottom: 12px; color: var(--accent); }
+.work-process-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 36px);
+  margin-top: clamp(28px, 2.8vw, 42px);
+}
+.work-process-steps::before {
+  content: '';
+  position: absolute;
+  inset: 23px 0 auto;
+  border-top: 1px solid var(--line);
+}
+.work-process-steps li { position: relative; min-width: 0; }
+.work-process-number {
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding-right: 16px;
+  background: var(--color-paper);
+  color: var(--accent);
+  font-size: 40px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.05em;
+  line-height: 1.15;
+}
+.work-process-copy { margin-top: 18px; }
+.work-process-copy h3 {
+  font-size: clamp(20px, 1.65vw, 25px);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.work-process-copy p { margin-top: 10px; max-width: 29ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.work-process-contact { margin-top: 24px; margin-left: auto; }
+
+@media (max-width: 1000px) {
+  .work-process-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .work-process-steps::before { inset: 16px auto 16px 21px; border-top: 0; border-left: 1px solid var(--line); }
+  .work-process-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .work-process-number { padding: 0 0 8px; font-size: 32px; }
+  .work-process-copy { margin-top: 0; }
+  .work-process-copy h3 { font-size: 22px; }
+  .work-process-copy p { max-width: 64ch; margin-top: 6px; }
+  .work-process-contact { margin-left: 66px; }
+}
+@media (max-width: 640px) {
+  .work-process-heading .micro { margin-bottom: 10px; }
+  .work-process-steps { gap: 20px; }
+  .work-process-steps::before { left: 18px; }
+  .work-process-steps li { grid-template-columns: 36px minmax(0, 1fr); gap: 16px; }
+  .work-process-number { font-size: 28px; }
+  .work-process-copy h3 { font-size: 20px; }
+  .work-process-contact { margin-top: 20px; margin-left: 52px; }
+}

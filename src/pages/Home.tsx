@@ -1,6 +1,7 @@
 import { useScrollReveal } from '../components/useScrollReveal'
 import { Contact } from '../components/Layout'
 import { Specialties } from '../components/Specialties'
+import { WorkProcess } from '../components/WorkProcess'
 import { ProjectCard } from '../components/ProjectCard'
 import { visibleProjects } from '../data/projects'
 import heroSmall from '../assets/estructura-640.webp'
@@ -31,6 +32,7 @@ export default function Home() {
       </div>}
     </section>
     <Specialties />
+    <WorkProcess />
     <section id="nosotros" tabIndex={-1} aria-labelledby="about-title" className="about band">
       <div className="shell about-grid">
         <div data-reveal><h2 id="about-title">Nosotros</h2>

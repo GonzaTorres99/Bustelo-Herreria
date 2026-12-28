@@ -13,8 +13,8 @@
 :root {
   --ease-out: cubic-bezier(.22, .68, .28, 1);
   --interaction: 200ms var(--ease-out);
-  --entrance: 560ms cubic-bezier(.2, .7, .25, 1);
-  --stagger: 75ms;
+  --entrance: 700ms cubic-bezier(.2, .7, .25, 1);
+  --stagger: 90ms;
   --gutter: clamp(22px, 4.4vw, 78px);
   --line: #cfcec7;
   --surface-soft: #eae9e3;
