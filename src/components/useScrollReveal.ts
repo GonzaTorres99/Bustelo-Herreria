@@ -1,13 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, type RefObject } from 'react'
 
 // El contenido permanece visible hasta que el observador confirma una entrada desde abajo.
-export function useScrollReveal() {
+export function useScrollReveal(scope?: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (typeof IntersectionObserver !== 'function') return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) return
 
-    const items = document.querySelectorAll<HTMLElement>('main [data-reveal]')
+    const root = scope?.current ?? document.querySelector('main')
+    if (!root) return
+    const items = root.querySelectorAll<HTMLElement>('[data-reveal]')
+    if (!items.length) return
     const below = new WeakSet<Element>()
     const observer = new IntersectionObserver(entries => {
       const rows = new Map<number, number>()
@@ -43,5 +46,5 @@ export function useScrollReveal() {
       motion.removeEventListener('change', stop)
       stop()
     }
-  }, [])
+  }, [scope])
 }

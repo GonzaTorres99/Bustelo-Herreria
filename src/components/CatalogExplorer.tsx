@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { categories, type CatalogPhoto, type CatalogWork } from '../data/catalog'
+import { catalogHref, followCatalogLink, quoteHash } from '../data/catalogNavigation'
+import { contactEmail } from '../data/contact'
 import { Arrow } from './Layout'
 import { PhotoViewer } from './PhotoViewer'
 
@@ -91,7 +93,7 @@ interface ExplorerProps {
 export function CatalogExplorer({ works, work, onSelect }: ExplorerProps) {
   const index = works.findIndex(item => item.id === work.id)
   const hasSelector = works.length > 1
-  const inquiry = 'mailto:busteloherreria@hotmail.com?subject=' + encodeURIComponent('Consulta por un trabajo similar a ' + work.title)
+  const inquiry = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent('Consulta por un trabajo similar a ' + work.title)
   function move(step: number) {
     onSelect(works[(index + step + works.length) % works.length])
   }
@@ -107,7 +109,9 @@ export function CatalogExplorer({ works, work, onSelect }: ExplorerProps) {
         {work.description && <p className="work-description">{work.description}</p>}
         {work.details?.length ? <dl className="work-facts">{work.details.map(detail =>
           <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}</dl> : null}
-        <a className="button work-inquiry" href={inquiry}>Consultar por un trabajo similar <Arrow direction="up" /></a>
+        <a className="button work-inquiry" href={catalogHref(work.category, work.id) + quoteHash} onClick={followCatalogLink}>
+          Presupuestar un trabajo similar <Arrow direction="down" />
+        </a>
       </div>
       {hasSelector && <nav className="work-pager" aria-label="Recorrer trabajos">
         <p role="status">Trabajo {index + 1} de {works.length}<span className="sr-only">. {work.title}</span></p>

@@ -1,0 +1,132 @@
+.quote-request {
+  border-top: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+.quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  align-items: start;
+  max-width: 1440px;
+  gap: clamp(28px, 5vw, 76px);
+  padding-block: clamp(30px, 4vw, 60px);
+}
+.quote-request:target .is-entering { animation: none; }
+.quote-intro { padding-top: 4px; }
+.quote-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.quote-eyebrow::before {
+  content: '';
+  width: 23px;
+  height: 3px;
+  background: var(--color-brand-orange);
+}
+.quote-intro h2 {
+  max-width: 15ch;
+  margin-top: 14px;
+  font-size: clamp(32px, 4vw, 54px);
+}
+.quote-lead, .quote-tip p { max-width: 44ch; color: var(--muted); }
+.quote-lead { margin-top: 16px; line-height: 1.6; }
+.quote-tip {
+  max-width: 44ch;
+  margin-top: clamp(18px, 3vw, 34px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.quote-tip p { margin-top: 4px; }
+.quote-form {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--color-paper);
+}
+.quote-form h3 {
+  margin-bottom: 18px;
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.quote-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.quote-wide { grid-column: 1 / -1; }
+.quote-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.quote-field label span { color: var(--muted); font-weight: 400; }
+.quote-field :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  background: var(--color-white);
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color var(--interaction);
+  scroll-margin-block: 8px;
+}
+.quote-field textarea { resize: vertical; }
+.quote-field :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--accent); }
+.quote-field :is(input, select, textarea):focus-visible { outline-offset: 2px; }
+.quote-error, .quote-hint { margin-top: 5px; font-size: 13px; line-height: 1.45; }
+.quote-hint { color: var(--muted); }
+.quote-error { color: var(--accent); font-weight: 650; }
+.quote-reference {
+  padding: 8px 10px;
+  border-left: 3px solid var(--color-brand-orange);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.quote-reference strong { display: block; color: var(--color-ink); font-weight: 650; }
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 16px;
+}
+.quote-actions > .button { cursor: pointer; }
+.quote-next { margin-top: 8px; }
+.quote-preview {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.quote-preview h4 { width: fit-content; font-size: 15px; font-weight: 700; }
+.quote-message {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.quote-preview a { margin-top: 5px; }
+
+@media (max-width: 900px) {
+  .quote-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .quote-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .quote-intro h2 { max-width: none; text-wrap: pretty; }
+  .quote-lead { margin-top: 10px; }
+  .quote-field textarea { height: 70px; }
+  .quote-actions > .button { width: 100%; }
+}

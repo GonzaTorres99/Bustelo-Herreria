@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import horizontalLogo from '../assets/marca/bustelo-horizontal-oscuro.png'
 import { catalogAvailable } from '../data/catalog'
-import { followCatalogLink } from '../data/catalogNavigation'
+import { followCatalogLink, quoteHref } from '../data/catalogNavigation'
+import { contactEmail } from '../data/contact'
 
 export function Arrow({ direction = 'right' }: { direction?: 'right' | 'up' | 'down' | 'left' }) {
   return <svg className={'arrow arrow-' + direction} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -75,10 +76,13 @@ export function Contact() {
     <div className="shell contact-grid">
       <div data-reveal className="contact-intro"><h2 id="contact-title">Contacto</h2>
         <p>¿Tenés un proyecto en obra o en etapa de presupuesto? Compartinos los planos y el alcance de los trabajos.</p>
-        <a className="button" href="mailto:busteloherreria@hotmail.com?subject=Consulta%20comercial%20de%20obra">Consultar por una obra</a>
+        <a className="button" href={'mailto:' + contactEmail + '?subject=Consulta%20comercial%20de%20obra'}>Consultar por una obra</a>
+        {catalogAvailable && <a className="text-link contact-quote" href={quoteHref} onClick={followCatalogLink}>
+          <span>¿Buscás un trabajo a medida? Solicitá tu presupuesto</span> <Arrow />
+        </a>}
       </div>
       <dl data-reveal className="facts">
-        <div><dt>Correo</dt><dd><a href="mailto:busteloherreria@hotmail.com">busteloherreria@hotmail.com</a></dd></div>
+        <div><dt>Correo</dt><dd><a href={'mailto:' + contactEmail}>{contactEmail}</a></dd></div>
         <div><dt>Teléfono</dt><dd><a href="tel:+542214636988">+54 221 463 6988</a></dd></div>
         <div><dt>Taller</dt><dd>
           Calle 91 N.º 532, entre 5 y 6<br />La Plata, Buenos Aires

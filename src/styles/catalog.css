@@ -4,8 +4,7 @@
 }
 
 .catalog-heading .shell,
-.catalog-content,
-.catalog-contact {
+.catalog-content {
   max-width: 1440px;
 }
 
@@ -191,6 +190,7 @@
 .work-facts div { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; border-top: 1px solid var(--line); padding-block: 7px; font-size: 14px; }
 .work-facts dt { font-weight: 600; }
 .work-inquiry { margin-top: clamp(24px, 2.3vw, 36px); max-width: 100%; }
+.work-inquiry .arrow-down { transform: rotate(90deg); }
 .work-pager { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 9px; }
 .work-pager p { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .work-pager > div { display: flex; gap: 4px; }
@@ -199,8 +199,6 @@
   .work-pager button:hover { border-color: var(--color-ink); background: var(--color-white); }
 }
 .work-pager button:active { background: var(--color-brand-orange); border-color: var(--color-ink); }
-.catalog-contact { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding-block: 18px; border-top: 1px solid var(--line); }
-.catalog-contact h2 { font-size: clamp(19px, 1.7vw, 25px); letter-spacing: -.035em; }
 .catalog-photo-stage .project-viewer { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; }
 .catalog-photo-stage .project-viewer-panel { display: flex; flex-direction: column; height: 100%; width: min(100%, 1600px); margin-inline: auto; }
 .catalog-photo-stage .project-viewer figure { flex: 1; position: relative; min-height: 100px; }
@@ -229,7 +227,6 @@
   .work-copy h2 { margin-top: 8px; }
   .work-description { margin-top: 12px; }
   .work-inquiry { margin-top: 18px; }
-  .catalog-contact { padding-block: 14px; }
 }
 
 @media (max-width: 1150px) {

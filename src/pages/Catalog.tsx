@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useScrollReveal } from '../components/useScrollReveal'
 import { Arrow } from '../components/Layout'
 import { CatalogExplorer } from '../components/CatalogExplorer'
+import { QuoteRequest } from '../components/QuoteRequest'
 import { categories, type CatalogWork, type Category } from '../data/catalog'
-import { navigateCatalog, useLocationValue } from '../data/catalogNavigation'
+import { focusQuoteSection, navigateCatalog, quoteHash, useLocationValue } from '../data/catalogNavigation'
 import { representative } from '../data/specialties'
 import { useCatalogWorks } from '../data/useCatalogWorks'
 import '../styles/catalog.css'
@@ -14,8 +15,9 @@ const filterOptions = [
 ]
 
 function CatalogOverview({ works, onSelect }: { works: CatalogWork[]; onSelect: (work: CatalogWork) => void }) {
-  useScrollReveal()
-  return <ul className="catalog-grid">{works.map((work, index) =>
+  const grid = useRef<HTMLUListElement>(null)
+  useScrollReveal(grid)
+  return <ul ref={grid} className="catalog-grid">{works.map((work, index) =>
     <li data-reveal key={work.id}>
       <button className="catalog-card" type="button" aria-label={'Ver trabajo. ' + work.title} onClick={() => onSelect(work)}>
         <img src={work.cover.src} alt={work.cover.alt} width={work.cover.width} height={work.cover.height}
@@ -46,6 +48,13 @@ export default function Catalog() {
     ? visible.find(item => requested === category && item.id === requestedWork) ?? representative(visible, category)
     : undefined
 
+  // El destino se monta con el catálogo y puede cambiar de posición al cargar la revisión local.
+  useLayoutEffect(() => {
+    if (status === 'loading' || window.location.hash !== quoteHash) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type !== 'back_forward') focusQuoteSection()
+  }, [status])
+
   // Mantener la opción activa a la vista sin desplazar la página al volver del historial.
   useLayoutEffect(() => {
     const rail = filters.current
@@ -75,6 +84,7 @@ export default function Catalog() {
     const url = new URL(window.location.href)
     const nextWork = item ?? (categoryId === 'all' ? undefined : representative(works, categoryId))
     if (categoryId === category && nextWork?.id === work?.id) return
+    if (url.hash === quoteHash) url.hash = ''
     url.searchParams.set('categoria', categoryId)
     if (item) url.searchParams.set('trabajo', item.id)
     else url.searchParams.delete('trabajo')
@@ -113,11 +123,7 @@ export default function Catalog() {
         : work && <CatalogExplorer works={visible} work={work}
           onSelect={item => select(item.category, item)} />}
     </section>
-    <section className="shell catalog-contact" aria-labelledby="catalog-contact-title">
-      <h2 id="catalog-contact-title">¿Tenés otro trabajo en mente?</h2>
-      <a className="text-link" href="mailto:busteloherreria@hotmail.com?subject=Consulta%20por%20un%20trabajo%20a%20medida">
-        Consultar al taller <Arrow direction="up" />
-      </a>
-    </section>
+    <QuoteRequest defaultCategory={requested === category && category !== 'all' ? category : undefined}
+      work={work?.id === requestedWork ? work : undefined} />
   </>
 }

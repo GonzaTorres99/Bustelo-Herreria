@@ -1,6 +1,10 @@
 import { useSyncExternalStore, type MouseEvent } from 'react'
 import type { Category } from './catalog'
 
+export const quoteSectionId = 'presupuesto'
+export const quoteHash = '#' + quoteSectionId
+export const quoteHref = '/catalogo' + quoteHash
+
 function subscribe(notify: () => void) {
   window.addEventListener('popstate', notify)
   window.addEventListener('catalog-navigation', notify)
@@ -28,12 +32,20 @@ export function navigateCatalog(href: string, replace = false) {
   window.dispatchEvent(new Event('catalog-navigation'))
 }
 
+export function focusQuoteSection() {
+  const section = document.getElementById(quoteSectionId)
+  section?.focus({ preventScroll: true })
+  section?.scrollIntoView({ behavior: 'instant' })
+}
+
 export function followCatalogLink(event: MouseEvent<HTMLAnchorElement>) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   const entering = window.location.pathname !== '/catalogo'
   navigateCatalog(event.currentTarget.href)
-  if (entering) {
+  if (event.currentTarget.hash === quoteHash) {
+    focusQuoteSection()
+  } else if (entering) {
     document.getElementById('contenido')?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
